@@ -36,28 +36,29 @@ const { entry, posts } = Astro.props;
   posts={posts}
   robots="noindex, follow"
 >
-  <div class="mb-4">
+  <div class="mb-2">
     <Link
       href="/tags"
-      class="text-gray-400 hover:text-gray-200 text-sm flex items-center gap-1 font-mono transition-colors"
+      class="text-gray-400 hover:text-terminal-accent text-xs inline-flex items-center gap-1 font-mono transition-colors"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
+        width="14"
+        height="14"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
         stroke-width="2"
         stroke-linecap="round"
         stroke-linejoin="round"
+        aria-hidden="true"
       >
         <path d="m15 18-6-6 6-6"></path>
       </svg>
       All tags
     </Link>
   </div>
-  <p class="text-gray-400 text-base">
-    Writings and notes tagged with <span class="font-mono text-gray-200">#{entry.id}</span>.
+  <p class="text-[0.9375rem] text-terminal-muted">
+    Writings and notes tagged with <span class="font-mono text-terminal-text">#{entry.id}</span>.
   </p>
 </ListWithTagsLayout>

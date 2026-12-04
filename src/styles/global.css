@@ -51,6 +51,90 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Subtle plain-text link styling & accessible focus indicator */
+.text-link {
+  text-decoration-line: underline;
+  text-decoration-color: #6b7566;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.text-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+:where(a:any-link, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Article prose overrides harmonized with terminal dark theme */
+.article-prose {
+  --tw-prose-body: #cdd3c9;
+  --tw-prose-headings: var(--text);
+  --tw-prose-lead: var(--text-secondary);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bold: var(--text);
+  --tw-prose-counters: #8a9485;
+  --tw-prose-bullets: #6b7566;
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--text-secondary);
+  --tw-prose-quote-borders: rgba(182, 240, 156, 0.4);
+  --tw-prose-captions: #8a9485;
+  --tw-prose-code: var(--accent);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+  font-size: 0.96875rem;
+  line-height: 1.7;
+}
+
+.article-prose :where(h2):not(:where([class~="not-prose"] *)) {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.article-prose :where(h3):not(:where([class~="not-prose"] *)) {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.article-prose :where(a):not(:where([class~="not-prose"] *)) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.article-prose :where(code):not(:where(pre *, [class~="not-prose"] *)) {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  padding: 0.125rem 0.375rem;
+  font-weight: 400;
+  font-size: 0.85em;
+}
+
+.article-prose :where(code):not(:where([class~="not-prose"] *))::before,
+.article-prose :where(code):not(:where([class~="not-prose"] *))::after {
+  content: none;
+}
+
+.article-prose :where(pre):not(:where([class~="not-prose"] *)) {
+  background-color: #0e130e !important;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 2rem 1.125rem 1rem;
+}
+
+.article-prose :where(blockquote):not(:where([class~="not-prose"] *)) {
+  font-style: normal;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

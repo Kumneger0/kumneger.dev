@@ -1,28 +1,44 @@
 ---
-import { NAVIGATION } from "@/consts";
-import Logo from "./Logo.astro";
+import { NAVIGATION, SITE_METADATA } from "@/consts";
+
+interface Props {
+  isHome?: boolean;
+}
+
+const { isHome = false } = Astro.props;
+const pathname = Astro.url.pathname;
 ---
 
-<header
-  transition:persist
-  class="border-b border-terminal-border/50 bg-terminal-bg/80 backdrop-blur-sm sticky top-0 z-50"
->
-  <div class="flex items-center justify-between py-4 max-w-3xl px-4 mx-auto sm:px-6 w-full">
-    <div class="mr-3 shrink-0">
-      <a href="/" aria-label="Kumneger Wondimu" class="no-underline">
-        <Logo />
-      </a>
-    </div>
-    <nav class="flex items-center gap-1">
+<header class="w-full max-w-2xl mx-auto px-5 sm:px-6 pt-10 sm:pt-14 pb-7">
+  <div class="flex items-baseline justify-between gap-4">
+    {
+      isHome ? (
+        <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-terminal-text text-balance">
+          {SITE_METADATA.title}
+        </h1>
+      ) : (
+        <a
+          href="/"
+          class="text-lg sm:text-xl font-semibold tracking-tight text-terminal-text hover:text-terminal-accent transition-colors duration-150"
+        >
+          {SITE_METADATA.title}
+        </a>
+      )
+    }
+    <nav aria-label="Primary" class="flex items-center gap-4 text-sm font-mono text-terminal-muted">
       {
-        NAVIGATION.filter((link) => link.href !== "/").map((link) => (
-          <a
-            href={link.href}
-            class="px-3 py-1.5 rounded-md text-sm font-medium text-terminal-muted hover:text-terminal-text hover:bg-terminal-surface transition-colors duration-200 no-underline"
-          >
-            {link.title}
-          </a>
-        ))
+        NAVIGATION.map((link) => {
+          const isActive = pathname === link.href || pathname.startsWith(`${link.href}/`);
+          return (
+            <a
+              href={link.href}
+              aria-current={isActive ? "page" : undefined}
+              class:list={["text-link py-1", isActive && "text-terminal-text"]}
+            >
+              {link.title}
+            </a>
+          );
+        })
       }
     </nav>
   </div>

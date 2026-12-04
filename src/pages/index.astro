@@ -1,23 +1,172 @@
 ---
+import { getCollection } from "astro:content";
 import RootLayout from "../layouts/Layout.astro";
-import Hero from "../components/Hero.astro";
-import FeaturedProjects from "../components/FeaturedProjects.astro";
-import AboutSection from "../components/AboutSection.astro";
-import ExperienceSection from "../components/ExperienceSection.astro";
-import RecentWritings from "../components/RecentWritings.astro";
-import ContactSection from "../components/ContactSection.astro";
-import Terminal from "../components/Terminal.astro";
 import { SITE_METADATA } from "@/consts";
+
+const experience = [
+  {
+    period: "Aug 2024 – Present",
+    role: "Software Developer",
+    company: "2F Capital",
+    companyUrl: "https://2f-capital.com/",
+    summary: "Full-stack web apps with Next.js, TypeScript, and NestJS.",
+  },
+  {
+    period: "May 2023 – Feb 2024",
+    role: "MERN Stack Developer",
+    company: "Dynamo Center for Technology",
+    summary: "Built MERN stack apps and taught HTML, CSS, and JS to students.",
+  },
+];
+
+const projects = [
+  {
+    name: "cligram",
+    description: "Telegram client for the terminal (Go)",
+    links: [
+      { label: "github", href: "https://github.com/Kumneger0/cligram" },
+      { label: "docs", href: "https://cligram.kumneger.dev" },
+    ],
+  },
+  {
+    name: "yt-tracks",
+    description: "TUI YouTube Music player (Go, Python)",
+    links: [
+      { label: "github", href: "https://github.com/Kumneger0/yt-tracks" },
+      { label: "docs", href: "https://ytmusic-tui.kumneger.dev/" },
+    ],
+  },
+  {
+    name: "tgcloud",
+    description: "Personal cloud storage on Telegram (Next.js)",
+    links: [
+      { label: "github", href: "https://github.com/Kumneger0/TGCloud" },
+      { label: "live", href: "https://tgcloud.kumneger.dev/" },
+    ],
+  },
+];
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+function formatYearMonth(date: Date): string {
+  const year = date.getUTCFullYear();
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+  return `${year}-${month}`;
+}
 ---
 
-<RootLayout title={SITE_METADATA.title} description={SITE_METADATA.description}>
-  <main>
-    <Hero />
-    <FeaturedProjects />
-    <AboutSection />
-    <ExperienceSection />
-    <RecentWritings />
-    <ContactSection />
-    <Terminal />
-  </main>
+<RootLayout
+  title={SITE_METADATA.title}
+  description={SITE_METADATA.description}
+  isHome={true}
+>
+  <div class="w-full max-w-2xl mx-auto px-5 sm:px-6 space-y-7">
+    <section>
+      <div class="space-y-1 text-[0.9375rem] leading-[1.65] text-terminal-muted max-w-[62ch] text-pretty">
+        <p>Software developer at 2F Capital, working with TypeScript.</p>
+        <p>Started coding on an Android phone in 2018; CS grad from Jimma University.</p>
+        <p>Outside work, I build open-source tools in Go, mostly to solve problems I run into.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="font-mono text-xs text-gray-400 tracking-wide mb-2.5">Experience</h2>
+      <ul class="space-y-3">
+        {experience.map((item) => (
+          <li class="grid grid-cols-1 sm:grid-cols-[11rem_1fr] gap-y-0.5 sm:gap-x-4 items-baseline">
+            <span class="font-mono text-xs text-gray-400 tabular-nums">{item.period}</span>
+            <div>
+              <p class="text-[0.9375rem] text-terminal-text">
+                {item.role},{" "}
+                {item.companyUrl ? (
+                  <a
+                    href={item.companyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-link"
+                  >
+                    {item.company}
+                  </a>
+                ) : (
+                  item.company
+                )}
+              </p>
+              <p class="text-sm text-terminal-muted text-pretty">{item.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="font-mono text-xs text-gray-400 tracking-wide mb-2.5">Education</h2>
+      <ul class="space-y-3">
+        <li class="grid grid-cols-1 sm:grid-cols-[11rem_1fr] gap-y-0.5 sm:gap-x-4 items-baseline">
+          <span class="font-mono text-xs text-gray-400 tabular-nums">Sep 2019 – Jul 2024</span>
+          <p class="text-[0.9375rem] text-terminal-text">
+            BSc in Computer Science, Jimma University
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="font-mono text-xs text-gray-400 tracking-wide mb-2.5">Work</h2>
+      <ul class="space-y-2.5 sm:space-y-2">
+        {projects.map((project) => (
+          <li class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-[6.5rem_1fr] sm:items-baseline gap-y-0.5 sm:gap-x-3 min-w-0">
+              <span class="font-mono text-sm font-medium text-terminal-text">{project.name}</span>
+              <span class="text-sm text-terminal-muted">{project.description}</span>
+            </div>
+            <div class="flex items-center gap-2 font-mono text-xs text-gray-400 shrink-0">
+              {project.links.map((link, idx) => (
+                <>
+                  {idx > 0 && <span aria-hidden="true">·</span>}
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-link py-0.5"
+                  >
+                    {link.label}<span class="sr-only"> for {project.name}</span>
+                  </a>
+                </>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="font-mono text-xs text-gray-400 tracking-wide mb-2.5">Writing</h2>
+      <ul class="space-y-2">
+        {posts.map((post) => (
+          <li class="grid grid-cols-1 sm:grid-cols-[5.5rem_1fr] gap-y-0.5 sm:gap-x-4 items-baseline">
+            <time
+              datetime={post.data.date.toISOString()}
+              class="font-mono text-xs text-gray-400 tabular-nums"
+            >
+              {formatYearMonth(post.data.date)}
+            </time>
+            <a
+              href={`/writings/${post.id}`}
+              class="text-[0.9375rem] text-terminal-text hover:text-terminal-accent hover:underline underline-offset-4 decoration-terminal-accent/60 transition-colors duration-150"
+            >
+              {post.data.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-3">
+        <a href="/writings" class="text-link font-mono text-xs text-gray-400 py-0.5 inline-block">
+          All writings →
+        </a>
+      </div>
+    </section>
+  </div>
 </RootLayout>

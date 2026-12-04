@@ -1,13 +1,10 @@
 ---
-import { POST_METADATA, SITE_METADATA } from "@/consts";
+import { POST_METADATA } from "@/consts";
 import ScrollTopAndComments from "@/react/ScrollTopAndComments";
 import { type CollectionEntry, getEntries, render } from "astro:content";
 import AttachCopyAndProgressBar from "../components/AttachCopyAndProgressBar.astro";
 import FormattedDate from "../components/FormattedDate.astro";
-import Link from "../components/Link.astro";
 import PageTitle from "../components/PageTitle.astro";
-import HireMeCTA from "../components/HireMeCTA.astro";
-import PostCover from "../components/PostCover.astro";
 import SectionContainer from "../components/SectionContainer.astro";
 import SocialShareButtons from "../components/social-icons/SocialShareButtons.astro";
 import RootLayout from "./Layout.astro";
@@ -54,112 +51,136 @@ const { Content } = await render(post);
   <SectionContainer>
     <ScrollTopAndComments client:only="react" />
     <article>
-      <header class="space-y-4 pb-8 pt-6 border-b border-gray-800/60">
+      <div class="mb-4 pt-1">
+        <a
+          href="/writings"
+          class="font-mono text-xs text-gray-400 hover:text-terminal-accent transition-colors inline-flex items-center gap-1.5"
+        >
+          <span aria-hidden="true">←</span>
+          <span>All writings</span>
+        </a>
+      </div>
+
+      <header class="space-y-3 pb-6 border-b border-terminal-border/60">
         <div class="space-y-2">
-          <div class="text-xs text-gray-500 font-mono">
+          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-gray-400 font-mono tabular-nums">
             <FormattedDate date={post.data.date} />
+            {
+              POST_METADATA.showTags && tags.length > 0 && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <div class="flex flex-wrap gap-2">
+                    {tags.map((tag) => (
+                      <a
+                        href={`/tags/${tag.id}`}
+                        class="hover:text-terminal-accent transition-colors"
+                      >
+                        #{tag.id}
+                      </a>
+                    ))}
+                  </div>
+                </>
+              )
+            }
           </div>
           <PageTitle>{post.data.title}</PageTitle>
         </div>
         {
           POST_METADATA.showSummary && post.data.summary && (
-            <p class="text-base text-gray-400 leading-relaxed">{post.data.summary}</p>
+            <p class="text-[0.9375rem] text-terminal-muted leading-relaxed text-pretty">
+              {post.data.summary}
+            </p>
           )
         }
       </header>
 
       {
         post.data.draft && (
-          <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 dark:bg-yellow-500 dark:border-yellow-300 mt-10">
-            <p class="leading-5 text-yellow-700 dark:text-yellow-300">
-              This is a draft. It might be incomplete or have errors.
-            </p>
+          <div class="mt-6 border-l-2 border-yellow-400/70 bg-terminal-surface/60 px-4 py-3 text-sm text-yellow-200">
+            This is a draft. It might be incomplete or have errors.
           </div>
         )
       }
 
       <div>
-        <div class="prose dark:prose-invert max-w-full pt-6 pb-8">
+        <div class="prose dark:prose-invert article-prose max-w-full pt-6 pb-8">
           <slot />
           <Content />
         </div>
 
-        <!-- <HireMeCTA /> -->
-
         {
-          ["bottom", "both"].includes(POST_METADATA.showShareButtons) ? (
-            <SocialShareButtons
-              title={post.data.title}
-              description={post.data.summary}
-            />
-          ) : null
+          ["bottom", "both"].includes(POST_METADATA.showShareButtons) && (
+            <div class="pt-4 border-t border-terminal-border/60">
+              <SocialShareButtons
+                title={post.data.title}
+                description={post.data.summary}
+              />
+            </div>
+          )
         }
 
-        <div class="giscus-comments mt-12 pt-8 border-t border-gray-800/60">
+        <div class="giscus-comments mt-8 pt-8 border-t border-terminal-border/60">
           <div class="giscus"></div>
         </div>
 
         <script is:inline>
           function loadGiscus() {
-            const container = document.querySelector('.giscus');
+            const container = document.querySelector(".giscus");
             if (!container) return;
-            container.innerHTML = '';
-            const script = document.createElement('script');
-            script.src = 'https://giscus.app/client.js';
-            script.setAttribute('data-repo', 'Kumneger0/kumneger.dev');
-            script.setAttribute('data-repo-id', 'R_kgDOMDEaXQ');
-            script.setAttribute('data-category', 'Ideas');
-            script.setAttribute('data-category-id', 'DIC_kwDOMDEaXc4CmR_P');
-            script.setAttribute('data-mapping', 'pathname');
-            script.setAttribute('data-strict', '0');
-            script.setAttribute('data-reactions-enabled', '1');
-            script.setAttribute('data-emit-metadata', '1');
-            script.setAttribute('data-input-position', 'top');
-            script.setAttribute('data-theme', 'transparent_dark');
-            script.setAttribute('data-lang', 'en');
-            script.setAttribute('crossorigin', 'anonymous');
+            container.innerHTML = "";
+            const script = document.createElement("script");
+            script.src = "https://giscus.app/client.js";
+            script.setAttribute("data-repo", "Kumneger0/kumneger.dev");
+            script.setAttribute("data-repo-id", "R_kgDOMDEaXQ");
+            script.setAttribute("data-category", "Ideas");
+            script.setAttribute("data-category-id", "DIC_kwDOMDEaXc4CmR_P");
+            script.setAttribute("data-mapping", "pathname");
+            script.setAttribute("data-strict", "0");
+            script.setAttribute("data-reactions-enabled", "1");
+            script.setAttribute("data-emit-metadata", "1");
+            script.setAttribute("data-input-position", "top");
+            script.setAttribute("data-theme", "transparent_dark");
+            script.setAttribute("data-lang", "en");
+            script.setAttribute("crossorigin", "anonymous");
             script.async = true;
             container.appendChild(script);
           }
 
           loadGiscus();
-          document.addEventListener('astro:page-load', loadGiscus);
+          document.addEventListener("astro:page-load", loadGiscus);
         </script>
 
-        <footer
-          class="mt-10 pt-6 border-t border-gray-200 dark:border-gray-700"
-        >
-          <div
-            class="flex flex-col text-sm font-medium sm:flex-row sm:justify-between sm:text-base"
-          >
-            {
-              prev && (
-                <div class="pt-4 xl:pt-8">
-                  <Link
-                    href={`/${prev.id}`}
-                    class="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
+        {
+          (prev || next) && (
+            <nav
+              aria-label="Post navigation"
+              class="mt-8 pt-6 border-t border-terminal-border/60 flex flex-col gap-3 sm:flex-row sm:justify-between text-sm"
+            >
+              <div>
+                {prev && (
+                  <a
+                    href={`/writings/${prev.id}`}
+                    class="text-link font-mono text-xs text-gray-400 inline-block py-1"
                     aria-label={`Previous post: ${prev.data.title}`}
                   >
-                    &larr; {prev.data.title}
-                  </Link>
-                </div>
-              )
-            }
-            {
-              next && (
-                <div class="pt-4 xl:pt-8">
-                  <Link
-                    href={`/${next.id}`}
-                    class="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
+                    ← {prev.data.title}
+                  </a>
+                )}
+              </div>
+              <div class="sm:text-right">
+                {next && (
+                  <a
+                    href={`/writings/${next.id}`}
+                    class="text-link font-mono text-xs text-gray-400 inline-block py-1"
                     aria-label={`Next post: ${next.data.title}`}
                   >
-                    {next.data.title} &rarr;
-                  </Link>
-                </div>
-              )
-            }
-          </div>
-        </footer>
+                    {next.data.title} →
+                  </a>
+                )}
+              </div>
+            </nav>
+          )
+        }
       </div>
     </article>
   </SectionContainer>

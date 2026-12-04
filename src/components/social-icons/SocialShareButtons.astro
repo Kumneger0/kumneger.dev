@@ -1,32 +1,63 @@
 ---
-import FacebookShareButton from "./social-buttons/FacebookShareButton.astro";
-import LinkedInShareButton from "./social-buttons/LinkedInShareButton.astro";
-import RedditShareButton from "./social-buttons/RedditShareButton.astro";
-import TwitterShareButton from "./social-buttons/TwitterShareButton.astro";
+import { SITE_METADATA } from "@/consts";
 
 type Props = {
   title: string;
-  description: string;
+  description?: string;
   via?: string;
   class?: string;
 };
 
-const { title, description, via } = Astro.props;
+const { title } = Astro.props;
+const postUrl = Astro.url.href;
+const handle = SITE_METADATA.twitter.split("/").pop() || "Kumneger0";
+const xIntent = `https://twitter.com/intent/tweet?url=${encodeURIComponent(postUrl)}&text=${encodeURIComponent(title)}&via=${encodeURIComponent(handle)}`;
 ---
 
-<div class="flex items-center gap-4" class:list={Astro.props.class}>
-  <FacebookShareButton />
-  <LinkedInShareButton />
-  <RedditShareButton {title} />
-  <TwitterShareButton {description} {via} />
-  <span class="ml-2 text-sm italic text-gray-400 dark:text-gray-500">
-    sharing is caring
-  </span>
+<div class:list={["flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-gray-400", Astro.props.class]}>
+  <button
+    type="button"
+    id="copy-article-link"
+    class="text-link py-1 cursor-pointer bg-transparent border-0 p-0 text-xs font-mono text-gray-400"
+  >
+    Copy link
+  </button>
+  <span aria-hidden="true">·</span>
+  <a
+    href={xIntent}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="text-link py-1"
+  >
+    Share on X
+  </a>
+  <span class="sr-only" aria-live="polite" id="copy-article-status"></span>
 </div>
 
-<style>
-  :global(.social-share-btn) {
-    width: 24px;
-    height: 24px;
-  }
-</style>
+<script is:inline>
+  (() => {
+    function setupShareCopy() {
+      const btn = document.getElementById("copy-article-link");
+      const status = document.getElementById("copy-article-status");
+      if (!btn || btn.dataset.bound === "true") return;
+      btn.dataset.bound = "true";
+
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          btn.textContent = "Copied link";
+          if (status) status.textContent = "Article link copied to clipboard.";
+          setTimeout(() => {
+            btn.textContent = "Copy link";
+            if (status) status.textContent = "";
+          }, 1500);
+        } catch {
+          btn.textContent = "Copy failed";
+        }
+      });
+    }
+
+    setupShareCopy();
+    document.addEventListener("astro:page-load", setupShareCopy);
+  })();
+</script>
