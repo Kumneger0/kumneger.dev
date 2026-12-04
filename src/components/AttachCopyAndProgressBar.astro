@@ -1,73 +1,68 @@
+<div
+  class="progress-container fixed top-0 left-0 z-50 h-0.5 w-full bg-transparent pointer-events-none"
+  aria-hidden="true"
+>
+  <div id="reading-progress-bar" class="h-full w-0 bg-terminal-accent transition-[width] duration-75"></div>
+</div>
+
 <script is:inline>
-  function createProgressBar() {
-    const progressContainer = document.createElement("div");
-    progressContainer.className =
-      "progress-container fixed bg-transparent top-0 z-[60] h-1 w-full";
+  (() => {
+    function updateScrollProgress() {
+      const bar = document.getElementById("reading-progress-bar");
+      if (!bar) return;
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = height > 0 ? Math.min(100, Math.max(0, (winScroll / height) * 100)) : 0;
+      bar.style.width = scrolled + "%";
+    }
 
-    const progressBar = document.createElement("div");
-    progressBar.className = "progress-bar h-1 w-0 bg-green-600";
-    progressBar.id = "myBar";
+    function attachCopyButtons() {
+      const codeBlocks = Array.from(document.querySelectorAll(".article-prose pre"));
 
-    progressContainer.appendChild(progressBar);
+      for (const codeBlock of codeBlocks) {
+        if (codeBlock.parentElement?.querySelector(".copy-code")) continue;
 
-    document.body.appendChild(progressContainer);
-  }
-  createProgressBar();
+        const wrapper = document.createElement("div");
+        wrapper.style.position = "relative";
 
-  function updateScrollProgress() {
-    const winScroll =
-      document.body.scrollTop || document.documentElement.scrollTop;
-    const height =
-      document.documentElement.scrollHeight -
-      document.documentElement.clientHeight;
-    const scrolled = (winScroll / height) * 100;
-    if (document) {
-      const myBar = document.getElementById("myBar");
-      if (myBar) {
-        myBar.style.width = scrolled + "%";
+        const copyButton = document.createElement("button");
+        copyButton.type = "button";
+        copyButton.className =
+          "copy-code absolute top-2 right-2 z-10 rounded border border-terminal-border bg-terminal-surface/90 px-2 py-0.5 font-mono text-[11px] leading-4 text-terminal-muted hover:text-terminal-accent hover:border-terminal-accent/40 cursor-pointer transition-colors";
+        copyButton.textContent = "Copy";
+        copyButton.setAttribute("aria-label", "Copy code snippet");
+
+        codeBlock.setAttribute("tabindex", "0");
+        codeBlock.parentNode?.insertBefore(wrapper, codeBlock);
+        wrapper.appendChild(codeBlock);
+        wrapper.appendChild(copyButton);
+
+        copyButton.addEventListener("click", async () => {
+          const code = codeBlock.querySelector("code");
+          try {
+            await navigator.clipboard.writeText(code?.innerText ?? "");
+            copyButton.textContent = "Copied";
+            setTimeout(() => {
+              copyButton.textContent = "Copy";
+            }, 1200);
+          } catch {
+            copyButton.textContent = "Failed";
+          }
+        });
       }
     }
-  }
-  document.addEventListener("scroll", updateScrollProgress);
 
-  function attachCopyButtons() {
-    let copyButtonLabel = "Copy";
-    let codeBlocks = Array.from(document.querySelectorAll("pre"));
-
-    for (let codeBlock of codeBlocks) {
-      if (codeBlock.querySelector(".copy-code")) continue;
-      let wrapper = document.createElement("div");
-      wrapper.style.position = "relative";
-
-      let copyButton = document.createElement("button");
-      copyButton.className =
-        "copy-code absolute right-3 z-10 top-0 rounded bg-green-600 hover:bg-green-700 px-2 py-1 text-xs leading-4 text-white text-skin-base font-medium cursor-pointer transition-colors";
-      copyButton.innerHTML = copyButtonLabel;
-      codeBlock.setAttribute("tabindex", "0");
-      codeBlock.appendChild(copyButton);
-
-      // wrap codebock with relative parent element
-      codeBlock?.parentNode?.insertBefore(wrapper, codeBlock);
-      wrapper.appendChild(codeBlock);
-
-      copyButton.addEventListener("click", async () => {
-        await copyCode(codeBlock, copyButton);
-      });
+    if (!window.__articleEnhancementsBound) {
+      window.__articleEnhancementsBound = true;
+      document.addEventListener("scroll", updateScrollProgress, { passive: true });
     }
 
-    async function copyCode(block, button) {
-      let code = block.querySelector("code");
-      let text = code?.innerText;
-
-      await navigator.clipboard.writeText(text ?? "");
-
-      button.innerText = "Copied";
-
-      setTimeout(() => {
-        button.innerText = copyButtonLabel;
-      }, 700);
+    function initArticleEnhancements() {
+      attachCopyButtons();
+      updateScrollProgress();
     }
-  }
-  attachCopyButtons();
-  document.addEventListener("astro:page-load", attachCopyButtons);
+
+    initArticleEnhancements();
+    document.addEventListener("astro:page-load", initArticleEnhancements);
+  })();
 </script>

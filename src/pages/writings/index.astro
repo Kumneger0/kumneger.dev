@@ -11,12 +11,10 @@ const posts = (await getCollection("blog")).sort(
 
 <ListLayout
   title={"Writings"}
-  description={"Things I've learned while building"}
+  description={"Notes on things I've built, bugs I've fixed, and stuff I wanted to write down."}
   posts={posts}
 >
-  <p class="text-gray-600 dark:text-gray-400 text-lg leading-relaxed">
-    Here I share things I've learned along the way — from projects I'm building,
-    problems I've run into, and ideas I've been thinking about. Nothing fancy,
-    just honest notes meant to be easy to read and follow.
+  <p class="text-[0.9375rem] text-terminal-muted leading-[1.65] max-w-[62ch] text-pretty">
+    Notes on things I've built, bugs I've fixed, and stuff I wanted to write down.
   </p>
 </ListLayout>

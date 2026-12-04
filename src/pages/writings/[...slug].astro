@@ -5,18 +5,27 @@ import BlogLayout from "../../layouts/BlogLayout.astro";
 export const prerender = true;
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog");
+  const posts = (await getCollection("blog"))
+    .filter((post) => !post.data.draft)
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
   const paths = [];
 
-  for (const post of posts) {
+  for (let i = 0; i < posts.length; i++) {
+    const post = posts[i];
+    const next = i > 0 ? posts[i - 1] : undefined;
+    const prev = i < posts.length - 1 ? posts[i + 1] : undefined;
+    const props = { post, prev, next };
+
     paths.push({
       params: { slug: post.id },
-      props: post,
+      props,
     });
+
     if (post.id.toLowerCase() !== post.id) {
       paths.push({
         params: { slug: post.id.toLowerCase() },
-        props: post,
+        props,
       });
     }
   }
@@ -24,7 +33,11 @@ export async function getStaticPaths() {
   return paths;
 }
 
-type Props = CollectionEntry<"blog">;
+interface Props {
+  post: CollectionEntry<"blog">;
+  prev?: CollectionEntry<"blog">;
+  next?: CollectionEntry<"blog">;
+}
 ---
 
-<BlogLayout post={Astro.props} />
+<BlogLayout {...Astro.props} />
