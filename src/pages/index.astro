@@ -22,7 +22,8 @@ const experience = [
 const projects = [
   {
     name: "cligram",
-    description: "Telegram client for the terminal (Go)",
+    description:
+      "CLI-based Telegram client with features you don't get in regular clients, like ghost mode for viewing stories anonymously and reading messages without sending read receipts (Go)",
     links: [
       { label: "github", href: "https://github.com/Kumneger0/cligram" },
       { label: "docs", href: "https://cligram.kumneger.dev" },
@@ -38,10 +39,19 @@ const projects = [
   },
   {
     name: "tgcloud",
-    description: "Personal cloud storage on Telegram (Next.js)",
+    description: "Unlimited cloud storage built on top of Telegram (Next.js)",
     links: [
       { label: "github", href: "https://github.com/Kumneger0/TGCloud" },
       { label: "live", href: "https://tgcloud.kumneger.dev/" },
+    ],
+  },
+  {
+    name: "jag",
+    description:
+      "Job aggregator and matcher with an MCP server so AI tools can find jobs for you (Go, Python, React)",
+    links: [
+      { label: "live", href: "https://jobs.kumneger.dev" },
+      { label: "bot", href: "https://t.me/jagjobsbot" },
     ],
   },
 ];
@@ -120,7 +130,7 @@ function formatYearMonth(date: Date): string {
           <li class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
             <div class="grid grid-cols-1 sm:grid-cols-[6.5rem_1fr] sm:items-baseline gap-y-0.5 sm:gap-x-3 min-w-0">
               <span class="font-mono text-sm font-medium text-terminal-text">{project.name}</span>
-              <span class="text-sm text-terminal-muted">{project.description}</span>
+              <span class="text-sm text-terminal-muted text-pretty">{project.description}</span>
             </div>
             <div class="flex items-center gap-2 font-mono text-xs text-gray-400 shrink-0">
               {project.links.map((link, idx) => (
