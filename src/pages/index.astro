@@ -9,7 +9,8 @@ const experience = [
     role: "Software Developer",
     company: "2F Capital",
     companyUrl: "https://2f-capital.com/",
-    summary: "Full-stack web apps with Next.js, TypeScript, and NestJS.",
+    summary:
+      "Next.js, TypeScript, and NestJS. Designed database schemas, built APIs, and shipped web apps.",
   },
   {
     period: "May 2023 – Feb 2024",
@@ -31,10 +32,12 @@ const projects = [
   },
   {
     name: "yt-tracks",
-    description: "TUI YouTube Music player (Go, Python)",
+    description:
+      "TUI YouTube Music player, rebuilt from Clispot after Spotify's API changes (Go, Python)",
     links: [
       { label: "github", href: "https://github.com/Kumneger0/yt-tracks" },
       { label: "docs", href: "https://ytmusic-tui.kumneger.dev/" },
+      { label: "blog", href: "/writings/yt-tracks" },
     ],
   },
   {
@@ -77,8 +80,14 @@ function formatYearMonth(date: Date): string {
     <section>
       <div class="space-y-1 text-[0.9375rem] leading-[1.65] text-terminal-muted max-w-[62ch] text-pretty">
         <p>Software developer at 2F Capital, working with TypeScript.</p>
-        <p>Started coding on an Android phone in 2018; CS grad from Jimma University.</p>
+        <p>Started coding on an Android phone in 2018.</p>
         <p>Outside work, I build open-source tools in Go, mostly to solve problems I run into.</p>
+        <p>
+          Say hi at{" "}
+          <a href={`mailto:${SITE_METADATA.email}?subject=Hey%20Kumneger`} class="text-link">
+            {SITE_METADATA.email}
+          </a>.
+        </p>
       </div>
     </section>
 
