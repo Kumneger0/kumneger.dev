@@ -1,0 +1,30 @@
+<script is:inline>
+  window.umamiBeforeSend = function (type, payload) {
+    try {
+      var storageKey = "umami_ref";
+      var params = new URLSearchParams(window.location.search);
+      var urlRef = params.get("ref");
+      var storedRef = sessionStorage.getItem(storageKey);
+
+      if (urlRef && !storedRef) {
+        sessionStorage.setItem(storageKey, urlRef);
+        storedRef = urlRef;
+      }
+
+      if (storedRef && type === "event" && payload && typeof payload === "object") {
+        payload.data = Object.assign({}, payload.data, { ref: storedRef });
+      }
+    } catch (_) {
+      // Ignore storage access errors in restricted browsing contexts.
+    }
+    return payload;
+  };
+</script>
+<script
+  is:inline
+  defer
+  src="/_k7m/client.js"
+  data-website-id="3e4964b4-0c8b-452a-80c1-617184b2459f"
+  data-host-url="/_k7m"
+  data-before-send="umamiBeforeSend"
+></script>
