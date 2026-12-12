@@ -6,6 +6,7 @@ import { SEO } from "astro-seo";
 import { getImage } from "astro:assets";
 import { getEntry, type CollectionEntry } from "astro:content";
 import { ClientRouter } from "astro:transitions";
+import Umami from "./Umami.astro";
 
 interface Props {
   title: string;
@@ -181,6 +182,7 @@ const twitterCreator = article?.authorTwitter || creator?.data.twitter;
     });
   </script>
   <ClientRouter />
+  <Umami />
   <meta
     name="google-site-verification"
     content="oDVfNqx1QrRnGvkWz-i646WtX-rsZn1h2J7jdBwyHvU"

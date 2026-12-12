@@ -11,5 +11,19 @@
             "destination": "/writings/:path*",
             "permanent": true
         }
+    ],
+    "rewrites": [
+        {
+            "source": "/_k7m/client.js",
+            "destination": "https://cloud.umami.is/script.js"
+        },
+        {
+            "source": "/_k7m/api/send",
+            "destination": "https://gateway.umami.is/api/send"
+        },
+        {
+            "source": "/_k7m/:match*",
+            "destination": "https://cloud.umami.is/:match*"
+        }
     ]
 }
